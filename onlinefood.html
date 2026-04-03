@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
     <title>Online Food Ordering</title>
@@ -59,6 +60,39 @@
             font-weight: bold;
             margin-top: 10px;
         }
+
+        .place-order-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        /* Popup */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
     </style>
 </head>
 <body>
@@ -75,7 +109,18 @@
         <h2>Cart</h2>
         <div id="cartItems"></div>
         <div class="total">Total: $<span id="total">0</span></div>
+
+        <!-- Place Order Button -->
+        <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
     </div>
+</div>
+
+<!-- Popup -->
+<div id="overlay"></div>
+
+<div id="popup">
+    <h3>✅ Order Placed Successfully!</h3>
+    <button onclick="closePopup()">OK</button>
 </div>
 
 <script>
@@ -161,6 +206,25 @@
         });
 
         totalElement.textContent = total;
+    }
+
+    function placeOrder() {
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        document.getElementById("popup").style.display = "block";
+        document.getElementById("overlay").style.display = "block";
+
+        // Clear cart
+        cart = [];
+        displayCart();
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+        document.getElementById("overlay").style.display = "none";
     }
 
     displayMenu();
